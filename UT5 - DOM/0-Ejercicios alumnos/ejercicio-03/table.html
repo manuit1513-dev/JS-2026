@@ -52,11 +52,30 @@
       /****
       ¿Cómo encontrar?…
           * La tabla con id="age-table".
+          */
+          document.getElementById("age-table");
+          /*
           * Todos los elementos labeldentro de la tabla (debería haber 3).
+          */
+          table.querySelectorAll("label");
+          /*
           * El primer td en la tabla (con la palabra "Edad").
+          */
+          table.querySelector('td');
+          /*
           * El form con name="search".
+          */
+          document.querySelector('form[name="search"]');
+          /*
           * El primer input en ese formulario.
+          */
+          form.querySelector('input');
+          /*          
           * El último input en ese formulario.
+          */
+          let inputs = form.querySelectorAll('input');
+          let ultimo = inputs[inputs.length -1];
+          /*
       ***/
     </script>
   </body>
