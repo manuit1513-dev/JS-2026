@@ -53,30 +53,40 @@
       ¿Cómo encontrar?…
           * La tabla con id="age-table".
           */
-          document.getElementById("age-table");
-          /*
-          * Todos los elementos labeldentro de la tabla (debería haber 3).
-          */
-          table.querySelectorAll("label");
-          /*
-          * El primer td en la tabla (con la palabra "Edad").
-          */
-          table.querySelector('td');
-          /*
-          * El form con name="search".
-          */
-          document.querySelector('form[name="search"]');
-          /*
-          * El primer input en ese formulario.
-          */
-          form.querySelector('input');
-          /*          
-          * El último input en ese formulario.
-          */
-          let inputs = form.querySelectorAll('input');
-          let ultimo = inputs[inputs.length -1];
-          /*
-      ***/
+      let table = document.getElementById("age-table");
+      /*
+       * Todos los elementos labeldentro de la tabla (debería haber 3).
+       */
+      let labels = table.querySelectorAll("label");
+      /*
+       * El primer td en la tabla (con la palabra "Edad").
+       */
+      let td = table.querySelector("td");
+      /*
+       * El form con name="search".
+       */
+      let form = document.querySelector('form[name="search"]');
+      /*
+       * El primer input en ese formulario.
+       */
+      let input = form.querySelector("input");
+      /*
+       * El último input en ese formulario.
+       */
+      let inputs = form.querySelectorAll("input");
+      let ultimo = inputs[inputs.length - 1];
+      //let ultimo = inputs[-1];
+      /*
+      APARTADO B
+      */
+      document.querySelector("p.destacado");
+      document.querySelectorAll("p.descatado")[0];
+      /*
+      APARTADO C
+      */
+
+      /*
+       ***/
     </script>
   </body>
 </html>

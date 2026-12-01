@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 10</title>
+  </head>
+  <body>
+    <script>
+      //A)
+      function crearTabla(numFilas, numColum) {
+        let tabla = document.createElement("table");
+        for (let i = 0; i < numFilas; i++) {
+          let tr = document.createElement("tr");
+          tr.textContent = "fila";
+          tabla.append(tr);
+          for (let j = 0; j < numColum; j++) {
+            let td = document.createElement("td");
+            td.textContent = "columna";
+            tr.append(td);
+          }
+        }
+        document.body.append(tabla);
+        return tabla;
+      }
+      let tabla1 = crearTabla(3, 4);
+
+      //B)
+      function insetarEnTabla(tabla, numColum) {
+        let tr = document.createElement("tr");
+        tr.textContent = "nueva";
+        tabla.prepend(tr);
+        for (let i = 0; i < numColum; i++) {
+          let td = document.createElement("td");
+          td.textContent = "columna";
+          tr.append(td);
+        }
+      }
+      insetarEnTabla(tabla1, 5);
+
+      //C)
+      function insetarTitulo(tabla) {
+        let h1 = document.createElement("h1");
+        h1.textContent = "titulo";
+        tabla1.before(h1);
+      }
+      insetarTitulo(tabla1);
+    </script>
+  </body>
+</html>
