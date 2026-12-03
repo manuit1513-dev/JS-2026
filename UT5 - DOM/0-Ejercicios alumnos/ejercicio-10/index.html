@@ -46,6 +46,22 @@
         tabla1.before(h1);
       }
       insetarTitulo(tabla1);
+
+      //D)
+      function eliminarFila(tabla, fila){
+        tabla.deleteRow(fila);
+      }
+      eliminarFila(tabla1, 1);
+
+      //E)
+      function crearCopia(tabla){
+        let copia = tabla.cloneNode(true);
+        tabla.after(copia);
+        return copia;
+      }
+      let copiaTabla = crearCopia(tabla1);
+
+      //F)
     </script>
   </body>
 </html>
