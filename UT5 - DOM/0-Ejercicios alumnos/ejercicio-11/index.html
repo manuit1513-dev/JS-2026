@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 11</title>
+  </head>
+  <body>
+    <script>
+      function listar() {
+        let ul = document.createElement("ul");
+        let elemento = prompt("Introduce un elemento para añadir a la lista");
+        while (elemento != null && elemento != "") {
+          let li = document.createElement("li");
+          li.textContent = elemento;
+          ul.append(li);
+          elemento = prompt("Introduce un elemento para añadir a la lista");
+        }
+        document.body.append(ul);
+        return ul;
+      }
+      let lista = listar();
+    </script>
+  </body>
+</html>
