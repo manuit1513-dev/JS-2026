@@ -45,17 +45,43 @@
     </ul>
 
     <script>
-      /*****
-    Hay un árbol estructurado como ul/li anidado.
+        /*****
+      Hay un árbol estructurado como ul/li anidado.
 
-    Escribe el código que para cada <li> muestra:
-      * ¿Cuál es el texto dentro de él (sin el subárbol)?
-      * El número de <li> anidados: todos los descendientes, incluidos los profundamente anidados.
+      Escribe el código que para cada <li> muestra:
+        * ¿Cuál es el texto dentro de él (sin el subárbol)?
+        */
+        const lis = Array.from(document.querySelectorAll("li"));
+        function mostrarLis(lis) {
+          for (let i = 0; i < lis.length; i++) {
+            console.log(lis[i].textContent);
+          }
+        }
+        mostrarLis(lis);
 
-    Después, añade al texto de cada <li> el número de sus <li> descendientes entre corchetes
-    (por ejemplo, "Animales [9]"). Si no tiene ninguno, no añadas nada.
-     *****/
-      // ... tu código...
+        /*
+         * El número de <li> anidados: todos los descendientes, incluidos los profundamente anidados.
+         */
+        function contarLis(lis) {
+          let contadorLis = 0;
+          for (let i = 0; i < lis.length; i++) {
+            contadorLis++;
+          }
+          console.log(contadorLis);
+        }
+        contarLis(lis);
+
+        /*
+      Después, añade al texto de cada <li> el número de sus <li> descendientes entre corchetes
+      (por ejemplo, "Animales [9]"). Si no tiene ninguno, no añadas nada.
+       *****/
+        function contarLisHijos() {
+          let primerLi = document.querySelector('li');
+          while()// con query.selectorAll() que te da los hijos y los nietos
+          // luego pasa al siguiente hijo  y otra vez
+
+        }
+        contarLisHijos();
     </script>
   </body>
 </html>
