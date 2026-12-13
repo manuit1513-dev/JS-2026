@@ -20,15 +20,16 @@
     </ul>
 
     <script>
-      /***********
-    Haz que los enlaces externos se vean de color naranja añadiéndoles la clase "externo"
-    (definida en el CSS). No cambies la propiedad style.
+      const enlaces = document.querySelectorAll('a[href]');
 
-    Un link es externo si:
-      * Su href tiene ://
-      * Pero no comienza con http://internal.com.
-    *************/
-      // ...Tu código...
+      enlaces.forEach((enlace) => {
+        const href = enlace.getAttribute('href');
+
+        if (href.includes('://') && !href.startsWith('http://internal.com')) {
+          enlace.classList.add('externo');
+        }
+      });
+
     </script>
   </body>
 </html>

@@ -52,6 +52,86 @@
         <h2>Información de la página:</h2>
         <div id="info"></div>
     </div>
+    <script>
+        const divInfo = document.getElementById('info');
+
+        // 1
+        function numeroParrafos() {
+            const parrafos = document.querySelectorAll('p');
+            const parrafo = document.createElement("p");
+            parrafo.textContent = `Numero de parrafos del documento: ${parrafos.length}`;
+            divInfo.appendChild(parrafo);
+        }
+
+        // 2
+        function textoSegundoParrafo() {
+            const parrafos = document.querySelectorAll('p');
+            const parrafo = document.createElement("p");
+            const saltoLinea = document.createElement('br');
+            parrafo.append("Texto del segundo parrafo: ", saltoLinea, parrafos[1].textContent.trim());
+            divInfo.appendChild(parrafo);
+        }
+
+        //3
+        function numeroEnlaces() {
+            const enlaces = document.querySelectorAll('a');
+            const parrafo = document.createElement("p");
+            parrafo.textContent = `Numero de enlaces del documento: ${enlaces.length}`;
+            divInfo.appendChild(parrafo);
+        } 
+
+        //4
+        function direccionEnlace1() {
+            const primerEnlace = document.querySelector('a');
+            const parrafo = document.createElement("p");
+            parrafo.textContent = `La direccion del primer enlace: ${primerEnlace.href}`;
+            divInfo.appendChild(parrafo);
+        } 
+
+        //5
+        function direccionPenultimoEnlace() {
+            const enlaces = document.querySelectorAll('a');
+            const parrafo = document.createElement("p");
+            parrafo.textContent = `La direccion del penultimo enlace: ${enlaces[enlaces.length-2].href}`;
+            divInfo.appendChild(parrafo);
+        }
+
+        //6
+        function cantidadEnlaces() {
+            const enlaces = document.querySelectorAll('a');
+            const parrafo = document.createElement("p");
+            let contador = 0;
+            for(let i = 0; i < enlaces.length; i++){
+                if(enlaces[i].href == 'http://prueba/'){
+                    contador++;
+                }
+            }
+            parrafo.textContent = `La cantidad de enlaces que apuntan ha http://prueba son: ${contador}`;
+            divInfo.appendChild(parrafo);
+        }
+
+        //7
+        function cantidadEnlacesPrimerParrafo() {
+            const primerParrafo = document.querySelector('p');
+            const enlaces = primerParrafo.querySelectorAll('a');
+            const parrafo = document.createElement("p");
+            let contador = 0;
+            for(let i = 0; i < enlaces.length; i++){
+                contador++;
+            }
+            parrafo.textContent = `La cantidad de enlaces en el primer parrafo son: ${contador}`;
+            divInfo.appendChild(parrafo);
+        }
+
+
+        numeroParrafos();
+        textoSegundoParrafo();
+        numeroEnlaces();
+        direccionEnlace1();
+        direccionPenultimoEnlace();
+        cantidadEnlaces();
+        cantidadEnlacesPrimerParrafo();
+    </script>
 </body>
 
 </html>

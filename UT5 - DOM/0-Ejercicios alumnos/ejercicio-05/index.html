@@ -52,11 +52,19 @@
         * ¿Cuál es el texto dentro de él (sin el subárbol)?
         */
       const lis = Array.from(document.querySelectorAll("li"));
+
       function mostrarLis(lis) {
         for (let i = 0; i < lis.length; i++) {
-          console.log(lis[i].textContent);
+          let textoPropio = "";
+          for (let j = 0; j < lis[i].childNodes.length; j++) {
+            if (lis[i].childNodes[j].nodeType === Node.TEXT_NODE) {
+              textoPropio += lis[i].childNodes[j].textContent;
+            }
+          }
+          console.log(textoPropio.trim());
         }
       }
+
       mostrarLis(lis);
 
       /*
@@ -76,9 +84,14 @@
       (por ejemplo, "Animales [9]"). Si no tiene ninguno, no añadas nada.
        *****/
       function contarLisHijos() {
-        let primerLi = document.querySelector("li");
-        // con query.selectorAll() que te da los hijos y los nietos
-        // luego pasa al siguiente hijo  y otra vez
+        let lis = document.querySelectorAll('li');
+        for(let i = 0; i < lis.length; i++){
+          let cantidadDeHijosYNietos = lis[i].querySelectorAll('li').length;
+          if(cantidadDeHijosYNietos > 0){
+            lis[i].firstChild.data += `[${cantidadDeHijosYNietos}]`;
+            console.log(lis[i].firstChild.data.trim());
+          }
+        }
       }
       contarLisHijos();
     </script>
