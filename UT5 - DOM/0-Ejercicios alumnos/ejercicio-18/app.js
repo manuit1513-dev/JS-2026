@@ -8,3 +8,19 @@
 */
 
 // Tu código
+const filas = document.querySelectorAll('#productos tbody tr');
+let caros = 0;
+
+for (const fila of filas) {
+  const precio = Number(fila.children[1].textContent);
+  const stock = Number(fila.children[2].textContent);
+
+  if (precio > 100) {
+    fila.classList.add('caro');
+    caros++;
+  }
+
+  fila.classList.toggle('agotado', stock === 0);
+}
+
+document.getElementById('resumen').textContent = `Productos caros: ${caros}`;
