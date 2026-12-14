@@ -19,3 +19,27 @@ const productos = [
 */
 
 // Tu código
+const div = document.getElementById("tarjetas");
+
+for (let i = 0; i < productos.length; i++) {
+  let tarjeta = document.createElement("div");
+  tarjeta.classList.add("tarjeta");
+
+  tarjeta.dataset.id = productos[i].id;
+  tarjeta.dataset.categoria = productos[i].categoria;
+  tarjeta.textContent = productos[i].nombre;
+  div.appendChild(tarjeta);
+}
+
+function mostrarCategoria(categoria) {
+  let tarjetas = document.querySelectorAll(".tarjeta");
+  for (let i = 0; i < tarjetas.length; i++) {
+    if (tarjetas[i].dataset.categoria !== categoria) {
+      tarjetas[i].hidden = true;
+    } else {
+      tarjetas[i].hidden = false;
+      console.log(tarjetas[i].dataset.categoria);
+    }
+  }
+}
+mostrarCategoria("fruta");
